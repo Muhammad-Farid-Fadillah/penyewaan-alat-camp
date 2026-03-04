@@ -1,0 +1,129 @@
+@extends('layouts.admin')
+
+@section('content')
+
+<style>
+/* ======================================================
+   FORM WRAPPER
+====================================================== */
+.form-wrapper {
+    max-width: 420px;
+}
+
+/* ======================================================
+   TITLE
+====================================================== */
+.page-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+/* ======================================================
+   CARD
+====================================================== */
+.form-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 16px 30px rgba(0,0,0,0.06);
+}
+
+/* ======================================================
+   FORM
+====================================================== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.2);
+}
+
+/* ======================================================
+   BUTTON
+====================================================== */
+.submit-btn {
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(22,163,74,0.35);
+    transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 32px rgba(22,163,74,0.45);
+}
+
+/* ======================================================
+   BACK LINK
+====================================================== */
+.back-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #15803d;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="form-wrapper">
+
+    <a href="/admin/categories" class="back-link">
+        ← Kembali ke kategori
+    </a>
+
+    <div class="page-title">Tambah Kategori</div>
+
+    <form method="POST" action="/admin/categories" class="form-card">
+        @csrf
+
+        <div class="form-group">
+            <label>Nama Kategori</label>
+            <input
+                name="name"
+                class="form-control"
+                placeholder="Contoh: Tenda"
+                required
+            >
+        </div>
+
+        <button class="submit-btn">
+            Simpan Kategori
+        </button>
+    </form>
+
+</div>
+
+@endsection
